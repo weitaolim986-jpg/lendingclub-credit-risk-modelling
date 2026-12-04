@@ -1,0 +1,161 @@
+{
+  "cohort_audit": {
+    "raw_rows": 2260668,
+    "eligible_term_and_vintage": 621169,
+    "resolved_model_rows": 618411,
+    "excluded_status_rows": 2758,
+    "excluded_statuses": {
+      "Late (31-120 days)": 178,
+      "Current": 123,
+      "In Grace Period": 15,
+      "Late (16-30 days)": 4,
+      "Does not meet the credit policy. Status:Fully Paid": 1789,
+      "Does not meet the credit policy. Status:Charged Off": 649
+    }
+  },
+  "splits": {
+    "train": {
+      "first_issue_month": "2007-06",
+      "last_issue_month": "2013-12",
+      "loans": 172988,
+      "charge_offs": 21508,
+      "charge_off_rate": 0.12433232362938469
+    },
+    "validation": {
+      "first_issue_month": "2014-01",
+      "last_issue_month": "2014-12",
+      "loans": 162570,
+      "charge_offs": 22315,
+      "charge_off_rate": 0.13726394783785445
+    },
+    "test": {
+      "first_issue_month": "2015-01",
+      "last_issue_month": "2015-12",
+      "loans": 282853,
+      "charge_offs": 42048,
+      "charge_off_rate": 0.14865672274997968
+    }
+  },
+  "resampling": {
+    "before": 172988,
+    "after": 227220,
+    "charge_offs_after": 75740
+  },
+  "selected_on_validation_ap": "l1",
+  "models": {
+    "baseline": {
+      "threshold": 0.1326001331140001,
+      "validation": {
+        "roc_auc": 0.5954508695402783,
+        "average_precision": 0.18315922086623512
+      },
+      "test": {
+        "roc_auc": 0.588743761827125,
+        "average_precision": 0.1932948584743231,
+        "precision": 0.18569830818184682,
+        "recall": 0.5607163242009132,
+        "f1": 0.27899794097460534,
+        "true_negatives": 137418,
+        "false_positives": 103387,
+        "false_negatives": 18471,
+        "true_positives": 23577,
+        "top_decile_charge_off_rate": 0.22594216220038182,
+        "top_decile_lift": 1.5198919902222363
+      },
+      "nonzero_features": [
+        "annual_inc",
+        "dti",
+        "loan_amnt"
+      ]
+    },
+    "l1": {
+      "threshold": 0.12264314773323652,
+      "validation": {
+        "roc_auc": 0.6295241675654422,
+        "average_precision": 0.20281223465194592
+      },
+      "test": {
+        "roc_auc": 0.632340350622533,
+        "average_precision": 0.21876038189434385,
+        "precision": 0.20803396190525597,
+        "recall": 0.5722269786910198,
+        "f1": 0.305135472743759,
+        "true_negatives": 149207,
+        "false_positives": 91598,
+        "false_negatives": 17987,
+        "true_positives": 24061,
+        "top_decile_charge_off_rate": 0.2579367885172877,
+        "top_decile_lift": 1.7351168769615766
+      },
+      "nonzero_features": [
+        "purpose_car",
+        "purpose_credit_card",
+        "purpose_debt_consolidation",
+        "purpose_home_improvement",
+        "purpose_major_purchase",
+        "purpose_medical",
+        "purpose_other",
+        "purpose_small_business",
+        "purpose_wedding",
+        "home_ownership_MORTGAGE",
+        "home_ownership_OWN",
+        "verification_status_Not Verified",
+        "annual_inc",
+        "dti",
+        "loan_amnt",
+        "employment_years",
+        "credit_history_years",
+        "revol_util",
+        "inq_last_6mths",
+        "delinq_2yrs",
+        "revol_bal"
+      ]
+    },
+    "l1_smotenc": {
+      "threshold": 0.33953838909089445,
+      "validation": {
+        "roc_auc": 0.6107958088214742,
+        "average_precision": 0.19527060142139457
+      },
+      "test": {
+        "roc_auc": 0.6142885429799028,
+        "average_precision": 0.21229374120196914,
+        "precision": 0.20583429450211457,
+        "recall": 0.509298896499239,
+        "f1": 0.29317945348009417,
+        "true_negatives": 158180,
+        "false_positives": 82625,
+        "false_negatives": 20633,
+        "true_positives": 21415,
+        "top_decile_charge_off_rate": 0.25443682387046596,
+        "top_decile_lift": 1.7115729390751737
+      },
+      "nonzero_features": [
+        "purpose_car",
+        "purpose_credit_card",
+        "purpose_debt_consolidation",
+        "purpose_home_improvement",
+        "purpose_house",
+        "purpose_major_purchase",
+        "purpose_moving",
+        "purpose_other",
+        "purpose_small_business",
+        "purpose_vacation",
+        "purpose_wedding",
+        "home_ownership_OWN",
+        "home_ownership_RENT",
+        "verification_status_Not Verified",
+        "verification_status_Source Verified",
+        "annual_inc",
+        "dti",
+        "loan_amnt",
+        "employment_years",
+        "credit_history_years",
+        "revol_util",
+        "inq_last_6mths",
+        "delinq_2yrs",
+        "revol_bal"
+      ]
+    }
+  }
+}
